@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Free Board | 자유게시판</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div style="text-align: left; margin-bottom: 2rem;">
+                <a href="../index.html" class="home-btn">
+                    <i data-lucide="home"></i>
+                    포트폴리오 홈으로
+                </a>
+            </div>
+            <h1>Premium Free Board</h1>
+            <p>다양한 정보와 요청사항, 궁금한 점을 자유롭게 남겨주세요.</p>
+        </header>
+
+        <!-- Board List Section -->
+        <section id="listSection" class="glass-card">
+            <div class="board-header">
+                <div>
+                    <h2>게시글 목록</h2>
+                    <div id="postCount" style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 5px;">총 0개의 게시글</div>
+                </div>
+                <button id="showWriteBtn" class="write-btn">
+                    <i data-lucide="pen-tool"></i>
+                    글쓰기
+                </button>
+            </div>
+            
+            <div id="postList" class="post-list">
+                <!-- Posts will be injected here by JS -->
+                <div class="empty-state">
+                    <i data-lucide="message-square-dashed"></i>
+                    <p>아직 등록된 게시글이 없습니다. 첫 번째 게시글을 작성해 보세요!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Post Creation Section (Hidden by default) -->
+        <section id="writeSection" class="glass-card" style="display: none;">
+            <div class="board-header" style="margin-bottom: 2rem;">
+                <h2 id="formTitle">새 게시글 작성</h2>
+                <button id="cancelWriteBtn" style="background: transparent; border: 1px solid var(--border-color); color: var(--text-secondary); padding: 0.5rem 1rem;">취소</button>
+            </div>
+            <form id="boardForm" class="post-form">
+                <input type="hidden" id="postId">
+                <div class="form-group">
+                    <label for="userName">이름</label>
+                    <input type="text" id="userName" placeholder="성함을 입력하세요" required>
+                </div>
+                <div class="form-group">
+                    <label for="userEmail">이메일</label>
+                    <input type="email" id="userEmail" placeholder="example@email.com" required>
+                </div>
+                <div class="form-group full-width">
+                    <label for="postTitle">제목</label>
+                    <input type="text" id="postTitle" placeholder="문의 또는 정보의 제목을 입력하세요" required>
+                </div>
+                <div class="form-group full-width">
+                    <label for="postContent">내용</label>
+                    <textarea id="postContent" placeholder="여기에 요청사항이나 질문 내용을 상세히 작성해 주세요" required></textarea>
+                </div>
+                <div class="form-group full-width">
+                    <button type="submit" id="submitBtn">
+                        <i data-lucide="send"></i>
+                        게시글 등록하기
+                    </button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <!-- Modal for Detailed View -->
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal-content glass-card">
+            <span id="closeModal" class="close-modal">&times;</span>
+            <div id="modalBody" class="modal-body">
+                <!-- Detail content injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">게시글이 성공적으로 등록되었습니다!</div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
